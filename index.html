@@ -106,7 +106,7 @@ body.dark td,body.dark th,body.dark .item,body.dark .tel,body.dark .chk{border-c
 </script>
 <script>
 const DUAS={"talbiya": {"ar": "لبيك اللهم لبيك ، لبيك لا شريك لك لبيك ، إن الحمد والنعمة لك والملك ، لا شريك لك", "ref": "Hisnul Muslim, 116-bob; البخاري مع الفتح 3/ 408 ، ومسلم 2/841"}, "hajar": {"ar": "طاف النبي صلى الله عليه وسلم بالبيت على بعير كلما أتي الركن أشار إليه بشيء عنده وكبر", "ref": "Hisnul Muslim, 117-bob; البخاري مع الفتح 3/476 ،والمراد بالشيء المحجن انظر : البخاري مع الفتح 3/472"}, "rabbana": {"ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "ref": "Hisnul Muslim, 118-bob; أبو داود 2/ 179 وأحمد 3/411 والبغوي في شرح السنة 7/128 ،وحسنه الألباني في صحيح أبي داود 1/ 354 ، والآية من سورة البقرة ، 201"}, "safa_oyat": {"ar": "إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَآئِرِ اللّهِ", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safa_abda": {"ar": "أبدأ بما بدأ الله به", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safa_tahlil": {"ar": "لا إله إلا الله وحده لا شريك لهُ ، لهُ الملك ولهُ الحمد وهو على كل شيءٍ قدير ، لا إله إلا الله وحده ، أنجز وعده ، ونصر عبده ، وهزم الأحزاب وحده", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safar": {"ar": "الله أكبر، الله أكبر، الله أكبر،{سُبْحانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ}  اللهم إنا نسألُكَ في سفرنا هذا البرَّ والتقوى، ومن العمل ما ترضى، اللهم هون علينا سفرنا هذا واطو عنا بعده، اللهم أنت الصاحب في السفر، والخليفة في الأهل، اللهم إني أعوذ بك من وعْثاءِ السفر، وكآبة المنظر وسوء المنقلب في المال والأهل", "ref": "Hisnul Muslim, 97-bob; رواه مسلم2/ 978"}, "masjid_kirish": {"ar": "بسم الله ،والصلاة والسلام على رسول الله ، اللهم افتح لي أبواب رحمتك", "ref": "Hisnul Muslim, 14-bob;  رواه مسلم1/ 494. وفي سنن ابن ماجه من حديث فاطمة رضي الله عنها  اللهم اغفر لي ذنوبي وافتح لي أبواب رحمتك  وصححه الألباني لشواهده انظر صحيح ابن ماجه 1/ 128 – 129"}, "masjid_chiqish": {"ar": "بسم الله والصلاة والسلام على رسول الله ،اللهم إني أسألك من فضلك، اللهم اعصمني من الشيطان الرجيم", "ref": "Hisnul Muslim, 15-bob; انظر تخريج روايات الحديث السابق رقم 20 وزيادة (( اللهم اعصمني من الشيطان الرجيم )) لابن ماجه . انظر صحيح ابن ماجه 1/ 288"}, "manzil": {"ar": "أعوذ بكلمات الله التامات من شر ما خلق", "ref": "Hisnul Muslim, 105-bob; رواه مسلم4/2080"}, "qaytish": {"ar": "لا إله إلا الله وحده لا شريك لهُ ،لهُ الملك ، ولهُ الحمدُ وهو على كل شيءٍ قدير ، آيبون ،تائبون ، عابدون ، لربنا حامدون ،صدق الله وعده،ونصر عبده،وهزم الأحزاب وحده", "ref": "Hisnul Muslim, 106-bob; كان النبي صلى الله عليه وسلم يقوله إذا قفل من غزو أو حج ، البخاري 7/163 ومسلم 2/ 980"}};
-const VERSION='3.2 (2026-12-27)';
+const VERSION='3.3 (2026-12-27)';
 // ---------- storage ----------
 const S={get(k,d){try{const v=localStorage.getItem('sz_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){localStorage.setItem('sz_'+k,JSON.stringify(v))}};
 const $=s=>document.querySelector(s);
@@ -170,7 +170,8 @@ V.home=function(){const c=cityObj();const now=new Date();const np=nextPrayer(c);
   <button data-go="reja"><span>🗓️</span>Kunlik reja</button><button data-go="royxat"><span>🎒</span>Yuk ro‘yxati</button>
   <button data-go="guruh"><span>👥</span>Guruh${S.get('grpNew',0)?' <b style="color:#b42318">('+S.get('grpNew',0)+')</b>':''}</button><button data-go="sanagich"><span>🔢</span>Tavof sanagichi</button>
   <button data-go="mehmonxona"><span>🏨</span>Mehmonxona kartasi</button><button data-go="adashdim" style="color:#b42318"><span>🆘</span>Adashib qoldim</button>
-  <button data-go="sozlar"><span>💬</span>So‘zlar</button><button data-go="yordam"><span>🚑</span>Favqulodda</button>
+  <button data-go="tarjimon"><span>🌐</span>Tarjimon</button><button data-go="sozlar"><span>💬</span>So‘zlar</button>
+  <button data-go="yordam"><span>🚑</span>Favqulodda</button><button data-go="obhavo"><span>🌤️</span>Ob-havo</button>
  </div>`);
  bindCity(V.home);document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  const sv=()=>{S.set('trip',{start:$('#ts').value,end:$('#te').value})};$('#ts').onchange=()=>{sv();V.home()};$('#te').onchange=()=>{sv();V.home()};
@@ -302,7 +303,7 @@ function bindDel(sel,fn){document.querySelectorAll(sel).forEach(b=>b.onclick=()=
 // ---------- YANA ----------
 V.yana=function(){A(`<div class="tile">
  <button data-go="reja"><span>🗓️</span>Kunlik reja</button><button data-go="royxat"><span>🎒</span>Yuk va hujjatlar</button>
- <button data-go="sozlar"><span>💬</span>Foydali so‘zlar</button><button data-go="yordam"><span>🚑</span>Favqulodda raqamlar</button>
+ <button data-go="tarjimon"><span>🌐</span>Tarjimon</button><button data-go="sozlar"><span>💬</span>Foydali so‘zlar</button><button data-go="yordam"><span>🚑</span>Favqulodda raqamlar</button>
  <button data-go="joylar"><span>🗺️</span>Muhim joylar</button><button data-go="qoidalar"><span>📋</span>Qoidalar</button>
  <button data-go="guruh"><span>👥</span>Guruh</button><button data-go="adashdim"><span>🆘</span>Adashib qoldim</button>
  <button data-go="mehmonxona"><span>🏨</span>Mehmonxona kartasi</button><button data-go="hujjatlar"><span>📄</span>Hujjat rasmlari</button>
@@ -356,7 +357,7 @@ const PH=[
  ['Bozor va pul',[['Necha pul?','بكم؟','Bikam?','How much?'],['Qimmat','غالي','Ghālī','Expensive'],['Arzonroq qiling','أرخص من فضلك','Arkhas min fadlak','Cheaper, please'],['Karta bilan to‘lasam bo‘ladimi?','ممكن بالبطاقة؟','Mumkin bil-bitāqa?','Can I pay by card?'],['Chek bering','الفاتورة من فضلك','Al-fātūra min fadlak','The receipt, please'],['Suv','ماء','Mā’','Water']]],
  ['Yordam',[['Yordam bering!','ساعدني','Sā‘idnī!','Help me!'],['Shifokor kerak','أحتاج طبيب','Ahtāj tabīb','I need a doctor'],['Kasalxona','مستشفى','Mustashfā','Hospital'],['Politsiya','شرطة','Shurta','Police'],['Adashib qoldim','أنا ضائع','Ana dā’i‘','I am lost'],['Pasportim yo‘qoldi','ضاع جوازي','Dā‘a javāzī','I lost my passport']]]
 ];
-V.sozlar=function(){A('<div class="info">Dubayda va Saudiya mehmonxonalarida ingliz tili ko‘p ishlatiladi. Arabcha so‘zni ko‘rsatish uchun ekranni sotuvchiga ko‘rsating.</div>'+PH.map(g=>`<div class="card"><h2>${g[0]}</h2>${g[1].map(p=>`<div class="item"><b>${esc(p[0])}</b><div style="font-size:22px;direction:rtl;text-align:right;font-family:'AmiriQ','Noto Naskh Arabic',serif">${esc(p[1])}</div><div class="tr">${esc(p[2])}</div><div class="mut small">EN: ${esc(p[3])}</div></div>`).join('')}</div>`).join(''))};
+V.sozlar=function(){A('<button class="btn" style="width:100%;margin-bottom:10px" id="totr">🌐 Aqlli tarjimon (istalgan gap)</button><div class="info">Dubayda va Saudiya mehmonxonalarida ingliz tili ko‘p ishlatiladi. Arabcha so‘zni ko‘rsatish uchun ekranni sotuvchiga ko‘rsating.</div>'+PH.map(g=>`<div class="card"><h2>${g[0]}</h2>${g[1].map(p=>`<div class="item"><b>${esc(p[0])}</b><div style="font-size:22px;direction:rtl;text-align:right;font-family:'AmiriQ','Noto Naskh Arabic',serif">${esc(p[1])}</div><div class="tr">${esc(p[2])}</div><div class="mut small">EN: ${esc(p[3])}</div><div class="row" style="margin-top:6px"><button class="btn o s" data-say="ar" data-t="${esc(p[1])}">🔊 Arabcha</button><button class="btn o s" data-say="en" data-t="${esc(p[3])}">🔊 Inglizcha</button></div></div>`).join('')}</div>`).join(''));document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.t.replace(/…/g,''),b.dataset.say));$('#totr').onclick=()=>go('tarjimon')};
 
 // Yordam
 V.yordam=function(){const T=(n,l)=>`<div class="tel"><span>${l}</span><a href="tel:${n.replace(/\s/g,'')}">${n}</a></div>`;
@@ -598,7 +599,7 @@ function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const r=crypto.get
 function onGroupNew(n){if(document.visibilityState!=='visible'){const g=S.get('grp',{});const L=S.get('grpMsg',[]).filter(x=>x.id!==g.me&&x.t!=='hi');const x=L[L.length-1];let b=n+' ta yangi xabar';if(x)b=(x.n||'')+': '+(x.t==='msg'?x.x:x.t==='ok'?'✅ Joyidaman':x.t==='loc'?'📍 Joylashuv yubordi':'');notify('👥 Guruh',b)}else if(cur==='guruh')V.guruh(true);else{S.set('grpNew',S.get('grpNew',0)+n);toast('👥 Guruhda '+n+' ta yangi xabar')}}
 setInterval(()=>{G.poll().then(n=>{if(n)onGroupNew(n)})},30000);
 setTimeout(()=>{G.poll().then(n=>{if(n)onGroupNew(n)})},1500);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(G.mq&&!G.mqUp){G.disconnect()}G.poll().then(n=>{if(n)onGroupNew(n)})}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(cur==='guruh')V.guruh(true);if(G.mq&&!G.mqUp){G.disconnect()}G.poll().then(n=>{if(n)onGroupNew(n)})}});
 V.guruh=function(keepScroll){const g=S.get('grp',null);
  if(!g){A(`<div class="card"><h2>Guruh</h2><p>Sheriklaringiz bilan bitta guruhga birlashing: e’lonlar, "joyidaman" belgisi va joylashuv hammaga boradi. Internet kerak. Xabarlar shifrlanadi.</p>
  <label>Ismingiz</label><input id="gn" value="${esc(S.get('myName',''))}" placeholder="Masalan: Oybek">
@@ -720,6 +721,39 @@ const _go=go;go=function(t,push){if(LIC.locked()){stack=[];cur='qulf';AU.stop&&A
 setInterval(()=>{if(cur!=='qulf'&&LIC.locked())go('home')},60000);
 const _hL=V.home;V.home=function(){_hL();if(!LIC.ok()&&cur==='home'){const d=Math.max(1,Math.ceil(LIC.left()));$('#app').insertAdjacentHTML('afterbegin',`<div class="warn">Sinov nusxasi: ${d} kun qoldi</div>`)}};
 const _yL=V.yana;V.yana=function(){_yL();if(EGASI){const t=document.querySelector('#app .tile');t.insertAdjacentHTML('afterbegin','<button id="kbtn"><span>🔑</span>Faollashtirish kodlari</button>');$('#kbtn').onclick=()=>go('kodlar')}};
+
+
+// ================= Tarjimon va ovoz =================
+const LANGS={uz:'O‘zbekcha',ar:'Arabcha',en:'Inglizcha',ru:'Ruscha',tr:'Turkcha'};
+const TTSL={ar:'ar-SA',en:'en-US',ru:'ru-RU',tr:'tr-TR',uz:'uz-UZ'};
+let _ttsAudio=null;
+async function speak(text,lang){if(!text)return;try{_ttsAudio&&_ttsAudio.pause()}catch(e){}
+ try{if(window.speechSynthesis){let vs=speechSynthesis.getVoices();if(!vs.length){await new Promise(r=>setTimeout(r,400));vs=speechSynthesis.getVoices()}const v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));if(v){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=0.9;speechSynthesis.speak(u);return}}}catch(e){}
+ try{const r=await fetch('https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl='+lang+'&q='+encodeURIComponent(text.slice(0,200)));if(r.ok){const b=await r.blob();if(b.size>500){_ttsAudio=new Audio(URL.createObjectURL(b));await _ttsAudio.play();return}}}catch(e){}
+ toast('Ovoz Google Tarjimonda ochiladi');openUrl('https://translate.google.com/?sl='+lang+'&tl='+lang+'&text='+encodeURIComponent(text)+'&op=translate')}
+async function translate(q,sl,tl){try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&dt=t&q='+encodeURIComponent(q));const j=await r.json();const t=(j[0]||[]).map(x=>x[0]).join('');if(t)return t}catch(e){}
+ try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+sl+'|'+tl);const j=await r.json();const t=j.responseData&&j.responseData.translatedText;if(t)return t}catch(e){}return null}
+function bigShow(text,rtl){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#fff;color:#111;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center';d.innerHTML=`<div style="font-size:42px;font-weight:700;line-height:1.4;${rtl?'direction:rtl;font-family:AmiriQ,serif':''}"></div><button style="position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;background:#0f5132;color:#fff;border:0;border-radius:20px;padding:10px 16px;font-size:16px">✕ Yopish</button>`;d.firstChild.textContent=text;d.onclick=()=>{d.remove();window._viewer=null};document.body.appendChild(d);window._viewer=d}
+V.tarjimon=function(){const st=S.get('tr',{sl:'uz',tl:'ar'});const H=S.get('trHist',[]);const opt=sel=>Object.keys(LANGS).map(k=>`<option value="${k}" ${k===sel?'selected':''}>${LANGS[k]}</option>`).join('');
+ A(`<div class="card"><div class="row"><select id="tsl">${opt(st.sl)}</select><button class="btn o s" id="tsw" style="flex:0 0 44px">⇄</button><select id="ttl2">${opt(st.tl)}</select></div>
+ <textarea id="tq" rows="3" placeholder="Matn yozing yoki klaviaturadagi 🎤 tugmasini bosib gapiring..." style="margin-top:8px">${esc(st.q||'')}</textarea>
+ <button class="btn" style="width:100%;margin-top:8px" id="tgo">Tarjima qilish</button>
+ <div id="tres" style="margin-top:10px"></div></div>
+ <div class="card"><h2>Tez tugmalar</h2><div class="row"><button class="btn o s" data-pair="uz-ar">O‘zbek → Arab</button><button class="btn o s" data-pair="ar-uz">Arab → O‘zbek</button></div><div class="row" style="margin-top:6px"><button class="btn o s" data-pair="uz-en">O‘zbek → Ingliz</button><button class="btn o s" data-pair="en-uz">Ingliz → O‘zbek</button></div>
+ <p class="mut small">Sotuvchi yoki taksichi arabcha gapirsa: "Arab → O‘zbek"ni tanlang, telefonni unga bering, u klaviatura mikrofonida gapiradi.</p></div>
+ ${H.length?'<div class="card"><h2>Oxirgi tarjimalar</h2>'+H.slice().reverse().map((h,i)=>`<div class="item"><div class="mut small">${esc(h.q)}</div><div style="${h.tl==='ar'?'direction:rtl;font-size:20px;font-family:AmiriQ,serif':''}">${esc(h.t)}</div><button class="btn o s" data-hs="${H.length-1-i}">🔊</button></div>`).join('')+'</div>':''}
+ <p class="mut small">Tarjima uchun internet kerak (Google Tarjimon, zaxira: MyMemory). Muhim narsalarni (dori, manzil) tarjimadan keyin odamga ko‘rsatib, tushunganini tekshiring.</p>`);
+ const save=()=>{st.sl=$('#tsl').value;st.tl=$('#ttl2').value;st.q=$('#tq').value;S.set('tr',st)};
+ $('#tsl').onchange=save;$('#ttl2').onchange=save;
+ $('#tsw').onclick=()=>{const a=$('#tsl').value;$('#tsl').value=$('#ttl2').value;$('#ttl2').value=a;save()};
+ document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.pair.split('-');$('#tsl').value=a;$('#ttl2').value=c;save();$('#tq').focus()});
+ document.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{const h=H[+b.dataset.hs];speak(h.t,h.tl)});
+ $('#tgo').onclick=async()=>{save();const q=st.q.trim();if(!q)return;if(st.sl===st.tl)return toast('Tillar bir xil');$('#tres').innerHTML='<p class="mut">Tarjima qilinmoqda...</p>';const t=await translate(q,st.sl,st.tl);
+  if(!t){$('#tres').innerHTML='<div class="warn">Tarjima qilinmadi. Internetni tekshiring.</div>';return}
+  const rtl=st.tl==='ar';$('#tres').innerHTML=`<div style="font-size:24px;font-weight:600;padding:10px;background:#f2f8f4;border-radius:10px;${rtl?'direction:rtl;font-family:AmiriQ,serif':''}" id="tout"></div><div class="row" style="margin-top:8px"><button class="btn" id="tsp">🔊 Ovoz</button><button class="btn o" id="tbig">⛶ Katta</button><button class="btn o" id="tcp">Nusxa</button></div>`;$('#tout').textContent=t;
+  $('#tsp').onclick=()=>speak(t,st.tl);$('#tbig').onclick=()=>bigShow(t,rtl);$('#tcp').onclick=()=>{try{navigator.clipboard.writeText(t);toast('Nusxa olindi')}catch(e){}};
+  H.push({q,t,sl:st.sl,tl:st.tl});while(H.length>20)H.shift();S.set('trHist',H)}};
+TITLES.tarjimon='Tarjimon';
 
 // back button (Android)
 try{const App=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(App){App.addListener('backButton',()=>{if(window._viewer){window._viewer.remove();window._viewer=null;return}if(!back())App.exitApp()})}}catch(e){}
