@@ -106,7 +106,7 @@ body.dark td,body.dark th,body.dark .item,body.dark .tel,body.dark .chk{border-c
 </script>
 <script>
 const DUAS={"talbiya": {"ar": "لبيك اللهم لبيك ، لبيك لا شريك لك لبيك ، إن الحمد والنعمة لك والملك ، لا شريك لك", "ref": "Hisnul Muslim, 116-bob; البخاري مع الفتح 3/ 408 ، ومسلم 2/841"}, "hajar": {"ar": "طاف النبي صلى الله عليه وسلم بالبيت على بعير كلما أتي الركن أشار إليه بشيء عنده وكبر", "ref": "Hisnul Muslim, 117-bob; البخاري مع الفتح 3/476 ،والمراد بالشيء المحجن انظر : البخاري مع الفتح 3/472"}, "rabbana": {"ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "ref": "Hisnul Muslim, 118-bob; أبو داود 2/ 179 وأحمد 3/411 والبغوي في شرح السنة 7/128 ،وحسنه الألباني في صحيح أبي داود 1/ 354 ، والآية من سورة البقرة ، 201"}, "safa_oyat": {"ar": "إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَآئِرِ اللّهِ", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safa_abda": {"ar": "أبدأ بما بدأ الله به", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safa_tahlil": {"ar": "لا إله إلا الله وحده لا شريك لهُ ، لهُ الملك ولهُ الحمد وهو على كل شيءٍ قدير ، لا إله إلا الله وحده ، أنجز وعده ، ونصر عبده ، وهزم الأحزاب وحده", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safar": {"ar": "الله أكبر، الله أكبر، الله أكبر،{سُبْحانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ}  اللهم إنا نسألُكَ في سفرنا هذا البرَّ والتقوى، ومن العمل ما ترضى، اللهم هون علينا سفرنا هذا واطو عنا بعده، اللهم أنت الصاحب في السفر، والخليفة في الأهل، اللهم إني أعوذ بك من وعْثاءِ السفر، وكآبة المنظر وسوء المنقلب في المال والأهل", "ref": "Hisnul Muslim, 97-bob; رواه مسلم2/ 978"}, "masjid_kirish": {"ar": "بسم الله ،والصلاة والسلام على رسول الله ، اللهم افتح لي أبواب رحمتك", "ref": "Hisnul Muslim, 14-bob;  رواه مسلم1/ 494. وفي سنن ابن ماجه من حديث فاطمة رضي الله عنها  اللهم اغفر لي ذنوبي وافتح لي أبواب رحمتك  وصححه الألباني لشواهده انظر صحيح ابن ماجه 1/ 128 – 129"}, "masjid_chiqish": {"ar": "بسم الله والصلاة والسلام على رسول الله ،اللهم إني أسألك من فضلك، اللهم اعصمني من الشيطان الرجيم", "ref": "Hisnul Muslim, 15-bob; انظر تخريج روايات الحديث السابق رقم 20 وزيادة (( اللهم اعصمني من الشيطان الرجيم )) لابن ماجه . انظر صحيح ابن ماجه 1/ 288"}, "manzil": {"ar": "أعوذ بكلمات الله التامات من شر ما خلق", "ref": "Hisnul Muslim, 105-bob; رواه مسلم4/2080"}, "qaytish": {"ar": "لا إله إلا الله وحده لا شريك لهُ ،لهُ الملك ، ولهُ الحمدُ وهو على كل شيءٍ قدير ، آيبون ،تائبون ، عابدون ، لربنا حامدون ،صدق الله وعده،ونصر عبده،وهزم الأحزاب وحده", "ref": "Hisnul Muslim, 106-bob; كان النبي صلى الله عليه وسلم يقوله إذا قفل من غزو أو حج ، البخاري 7/163 ومسلم 2/ 980"}};
-const VERSION='3.7 (2026-12-28)';
+const VERSION='3.8 (2026-12-28)';
 // ---------- storage ----------
 const S={get(k,d){try{const v=localStorage.getItem('sz_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){localStorage.setItem('sz_'+k,JSON.stringify(v))}};
 const $=s=>document.querySelector(s);
@@ -147,7 +147,7 @@ function bindCity(rerender){document.querySelectorAll('[data-city]').forEach(b=>
 let cur='home',stack=[];
 const TITLES={home:'Safar Ziyorat',namoz:'Namoz vaqtlari',qibla:'Qibla',umra:'Umra',madina:'Madina ziyorati',duolar:'Duolar',pul:'Pul',xarajat:'Xarajatlar',yana:'Yana',reja:'Kunlik reja',royxat:'Yuk va hujjatlar',sozlar:'Foydali so‘zlar',yordam:'Favqulodda raqamlar',joylar:'Muhim joylar',qoidalar:'Qoidalar va maslahatlar',haqida:'Ilova haqida'};
 const TABS=['home','namoz','umra','pul','yana'];
-function go(t,push=true){AU.stop();if(t==='quron'&&push)window._qs=null;if(push&&t!==cur){if(TABS.includes(t))stack=[];else stack.push(cur)}cur=t;stopCompass();clearInterval(window._tick);$('#ttl').textContent=TITLES[t]||'';$('#backBtn').classList.toggle('hide',!stack.length);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(!TABS.includes(t)&&b.dataset.t===tabOf(t))));(V[t]||V.home)();window.scrollTo(0,0)}
+function go(t,push=true){AU.stop();try{_guideA&&_guideA.pause()}catch(x){}if(t==='quron'&&push)window._qs=null;if(push&&t!==cur){if(TABS.includes(t))stack=[];else stack.push(cur)}cur=t;stopCompass();clearInterval(window._tick);$('#ttl').textContent=TITLES[t]||'';$('#backBtn').classList.toggle('hide',!stack.length);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t||(!TABS.includes(t)&&b.dataset.t===tabOf(t))));(V[t]||V.home)();window.scrollTo(0,0)}
 function tabOf(t){return {qibla:'namoz',madina:'umra',duolar:'umra',xarajat:'pul',sanagich:'umra',ehrom:'umra',quron:'umra',darvozalar:'umra'}[t]||'yana'}
 function back(){if(cur==='quron'&&window._qs!=null){window._qs=null;$('#ttl').textContent=TITLES.quron;V.quron();$('#backBtn').classList.toggle('hide',!stack.length);return true}if(stack.length){go(stack.pop(),false);$('#backBtn').classList.toggle('hide',!stack.length);return true}if(cur!=='home'){go('home');return true}return false}
 $('#backBtn').onclick=back;
@@ -318,7 +318,7 @@ function bindDel(sel,fn){document.querySelectorAll(sel).forEach(b=>b.onclick=()=
 // ---------- YANA ----------
 V.yana=function(){A(`<div class="tile">
  <button data-go="reja"><span>🗓️</span>Kunlik reja</button><button data-go="royxat"><span>🎒</span>Yuk va hujjatlar</button>
- <button data-go="ellik"><span>🧑‍✈️</span>Ellikboshi</button><button data-go="haj"><span>🕋</span>Haj</button><button data-go="tarjimon"><span>🌐</span>Tarjimon</button><button data-go="sozlar"><span>💬</span>Foydali so‘zlar</button><button data-go="yordam"><span>🚑</span>Favqulodda raqamlar</button>
+ <button data-go="ellik"><span>🧑‍✈️</span>Ellikboshi</button><button data-go="haj"><span>🕋</span>Haj</button><button data-go="tarjimon"><span>🌐</span>Tarjimon</button><button data-go="sozlar"><span>💬</span>Foydali so‘zlar</button><button data-go="taksi"><span>🚕</span>Taksi narxi</button><button data-go="savdo"><span>🗣️</span>Savdolashuv</button><button data-go="yordam"><span>🚑</span>Favqulodda raqamlar</button>
  <button data-go="joylar"><span>🗺️</span>Muhim joylar</button><button data-go="qoidalar"><span>📋</span>Qoidalar</button>
  <button data-go="guruh"><span>👥</span>Guruh</button><button data-go="adashdim"><span>🆘</span>Adashib qoldim</button>
  <button data-go="mehmonxona"><span>🏨</span>Mehmonxona kartasi</button><button data-go="hujjatlar"><span>📄</span>Hujjat rasmlari</button>
@@ -776,6 +776,10 @@ V.tarjimon=function(){const st=S.get('tr',{sl:'uz',tl:'ar'});const H=S.get('trHi
   H.push({q,t,sl:st.sl,tl:st.tl});while(H.length>20)H.shift();S.set('trHist',H)}};
 TITLES.tarjimon='Tarjimon';
 
+let _guideA=null;function guideBtn(id){return `<button class="btn o" style="width:100%;margin:8px 0" data-gaud="${id}">🔊 Ovozda tinglash</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gaud]');if(!b)return;const id=b.dataset.gaud;
+ if(_guideA&&_guideA._id===id&&!_guideA.paused){_guideA.pause();b.textContent='🔊 Ovozda tinglash';return}
+ try{_guideA&&_guideA.pause()}catch(x){}_guideA=new Audio('ovoz/'+id+'.m4a');_guideA._id=id;_guideA.onerror=()=>{toast('Bu qadam uchun ovoz hali qo‘shilmagan');b.textContent='🔊 Ovozda tinglash'};_guideA.onended=()=>{b.textContent='🔊 Ovozda tinglash'};_guideA.play().then(()=>{b.textContent='⏸ To‘xtatish'}).catch(()=>{})});
 V.umraq=function(){let i=window._uq||0;const st=UMRA[i];
  A(`<div class="mut small" style="text-align:center">${i+1} / ${UMRA.length}</div><div style="height:6px;background:#e3efe7;border-radius:3px;margin:6px 0 12px"><div style="height:6px;width:${(i+1)/UMRA.length*100}%;background:#0f5132;border-radius:3px"></div></div>
  <div class="card" style="font-size:1.08em"><h2>${i+1}. ${st[0]}</h2>${st[1].replace(/@@(\w+)/g,(m,k)=>dua(k,TR[k],UZ[k]))}</div>
@@ -891,6 +895,38 @@ const FAQ=[
  ['Qora toshni o‘pish shartmi?','Yo‘q. Olomon bo‘lsa uzoqdan o‘ng qo‘l bilan ishora qilib "Allohu akbar" deyish kifoya. Turtishmang.','qora tosh hajar'],
  ['Soch qancha olinadi?','Erkaklar oldiradi (afzal) yoki qisqartiradi (Hanafiyda kamida boshning to‘rtdan biridan, barmoq bo‘g‘imicha). Ayollar uchidan barmoq bo‘g‘imicha.','soch qisqartir oldir']
 ];
+
+
+// ================= Taksi narxi va savdolashuv =================
+const TAXI_DEF={sa:{n:'Saudiya (Makka, Madina, Jidda)',cur:'SAR',f:6.4,km:2.1,w:0.9,min:10,src:'Saudiya Transport bosh boshqarmasi tarifi, 2022-yil mart (Saudi Gazette). Keyin o‘zgargan bo‘lishi mumkin.'},
+ ae:{n:'Dubay (RTA)',cur:'AED',f:5,fn:5.5,fa:25,km:2.26,w:0.5,min:12,salik:4,src:'RTA tarifi, Gulf News 2025-yil 6-noyabr. Km narxi har oy yoqilg‘i narxiga qarab o‘zgaradi.'}};
+V.taksi=function(){const st=S.get('taxi',{c:'sa',km:'',w:5,night:false,aero:false,sal:0});const T=Object.assign({},TAXI_DEF[st.c],S.get('taxiT_'+st.c,{}));
+ const km=parseFloat(st.km)||0;let est=null;
+ if(km>0){let f=st.c==='ae'?(st.aero?T.fa:(st.night?T.fn:T.f)):T.f;let v=f+km*T.km+(+st.w||0)*T.w+(st.c==='ae'?(+st.sal||0)*T.salik:0);v=Math.max(v,T.min);est=[Math.round(v*0.9),Math.round(v*1.15)]}
+ A(`<div class="seg">${Object.keys(TAXI_DEF).map(k=>`<button data-tc="${k}" class="${st.c===k?'on':''}">${k==='sa'?'Saudiya':'Dubay'}</button>`).join('')}</div>
+ <div class="card"><h2>🚕 Taksi narxini taxminlash</h2>
+ <label>Masofa (km)</label><div class="row"><input type="number" id="tkm" value="${esc(st.km)}" placeholder="masalan 5"><button class="btn o s" id="tgps" style="flex:0 0 auto">📍 Joyimdan Haramgacha</button></div>
+ <label style="margin-top:8px;display:block">Tirbandlikda kutish (daqiqa)</label><input type="number" id="tw" value="${esc(st.w)}">
+ ${st.c==='ae'?`<div class="row" style="margin-top:8px"><label><input type="checkbox" id="tn" ${st.night?'checked':''}> Tun (22:00-06:00)</label><label><input type="checkbox" id="ta" ${st.aero?'checked':''}> Aeroportdan</label></div><label style="margin-top:8px;display:block">Salik darvozalari soni</label><input type="number" id="ts" value="${esc(st.sal)}">`:''}
+ ${est?`<div class="info" style="margin-top:12px;font-size:20px">Taxminan <b>${est[0]}–${est[1]} ${T.cur}</b><br><span class="small">≈ ${Math.round(est[0]*rates()[T.cur]).toLocaleString('ru-RU')} – ${Math.round(est[1]*rates()[T.cur]).toLocaleString('ru-RU')} so‘m (kurs ${rates().date})</span></div>`:'<p class="mut" style="margin-top:10px">Masofani kiriting.</p>'}
+ <div class="warn" style="margin-top:10px">${st.c==='sa'?'Saudiyada taksichi <b>hisoblagichni (metr) yoqishi shart</b>. Yoqmasa, qonun bo‘yicha yo‘l haqini to‘lamasligingiz mumkin (Transport bosh boshqarmasi, 2025). Hisoblagichsiz taksiga o‘tirishdan oldin narxni kelishib oling.':'Dubayda rasmiy taksilar hisoblagich bilan yuradi, savdolashilmaydi. Careem va Uber ilovalarida narx oldindan ko‘rinadi.'}</div></div>
+ <div class="card"><h2>Tarif (tahrirlash mumkin)</h2><div class="row"><div><label>Boshlang‘ich</label><input type="number" step="0.1" data-tt="f" value="${T.f}"></div><div><label>1 km</label><input type="number" step="0.01" data-tt="km" value="${T.km}"></div></div><div class="row"><div><label>Kutish/daq</label><input type="number" step="0.1" data-tt="w" value="${T.w}"></div><div><label>Eng kam</label><input type="number" step="0.5" data-tt="min" value="${T.min}"></div></div><p class="ref">${T.src} Natija taxminiy (±15%).</p><button class="btn o s" id="trs">Asl tarifga qaytarish</button></div>
+ <button class="btn" style="width:100%" data-go="savdo">🗣️ Savdolashuv va taksi iboralari</button>`);
+ const sv=()=>{S.set('taxi',st);V.taksi()};
+ document.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{st.c=b.dataset.tc;sv()});
+ $('#tkm').onchange=e=>{st.km=e.target.value;sv()};$('#tw').onchange=e=>{st.w=e.target.value;sv()};
+ $('#tn')&&($('#tn').onchange=e=>{st.night=e.target.checked;sv()});$('#ta')&&($('#ta').onchange=e=>{st.aero=e.target.checked;sv()});$('#ts')&&($('#ts').onchange=e=>{st.sal=e.target.value;sv()});
+ document.querySelectorAll('[data-tt]').forEach(i=>i.onchange=()=>{const o=S.get('taxiT_'+st.c,{});o[i.dataset.tt]=parseFloat(i.value)||0;S.set('taxiT_'+st.c,o);V.taksi()});
+ $('#trs').onclick=()=>{S.set('taxiT_'+st.c,{});V.taksi()};
+ $('#tgps').onclick=()=>getGPS(()=>{const g=S.get('gps');const d=hdist(g.lat,g.lon,21.4225,39.8262)/1000*1.3;st.km=d.toFixed(1);st.c='sa';toast('To‘g‘ri chiziq ×1.3 bo‘yicha taxmin');sv()});
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))};
+const SAVDO=[
+ ['🛍️ Do‘konda',[['Bu qancha turadi?','بكم هذا؟','How much is this?'],['Juda qimmat.','غالي جدًا.','That\'s too expensive.'],['Arzonroq qilib bera olasizmi?','هل يمكنك أن تقلل من سعره؟','Can you make it cheaper?'],['Eng oxirgi narxingiz qancha?','ما أفضل سعر لديك؟','What is your best price?'],['Ikkitasini olsam chegirma bormi?','هل هناك خصم إذا اشتريت اثنتين؟','Is there a discount if I buy two?'],['100 riyol beraman.','سأدفع 100 ريال.','I will pay 100 riyals.'],['Kerak emas, rahmat.','لا، شكراً لك.','No, thank you.'],['Boshqasini ko‘rsating.','شوّفني واحد آخر','Show me another one.'],['Chek bering, iltimos.','الإيصال من فضلك.','Receipt, please.'],['Karta bilan to‘lasam bo‘ladimi?','هل يمكنني الدفع بالبطاقة؟','Can I pay by card?'],['Qaytimni bering.','نقودي الفكة من فضلك.','My change, please.']]],
+ ['🚕 Taksida',[['Hisoblagichni yoqing, iltimos.','يرجى تشغيل العداد.','Please turn on the meter.'],['Masjidul Haramgacha qancha?','كم يكلف الوصول إلى المسجد الحرام؟','How much to the Grand Mosque?'],['Juda qimmat, boshqa taksi olaman.','غالي جدًا، سأستقل سيارة أجرة أخرى.','Too expensive, I will take another taxi.']]]];
+V.savdo=function(){A('<div class="info">Iborani bosing: katta qilib ko‘rsatish yoki 🔊 bilan ovozda aytish mumkin. Sotuvchi arabchani tushunmasa, inglizchasini ko‘rsating.</div>'+SAVDO.map(g=>`<div class="card"><h2>${g[0]}</h2>${g[1].map(p=>`<div class="item"><b>${esc(p[0])}</b><div style="direction:rtl;font-size:22px;font-family:AmiriQ,serif">${esc(p[1])}</div><div class="mut small">EN: ${esc(p[2])}</div><div class="row" style="margin-top:6px"><button class="btn o s" data-say="ar" data-t="${esc(p[1])}">🔊 Arabcha</button><button class="btn o s" data-say="en" data-t="${esc(p[2])}">🔊 Inglizcha</button><button class="btn o s" data-big="${esc(p[1])}">⛶ Katta</button></div></div>`).join('')}</div>`).join('')+'<p class="ref">Arabcha matn mashina tarjimasi (MyMemory tarjima xotirasi), 2026-12-28 da tekshirilgan, noto‘g‘ri chiqqanlari olib tashlangan. Narxni har doim oldindan kelishing.</p>');
+ document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.t,b.dataset.say));
+ document.querySelectorAll('[data-big]').forEach(b=>b.onclick=()=>bigShow(b.dataset.big,true))};
+TITLES.taksi='Taksi narxi';TITLES.savdo='Savdolashuv iboralari';
 
 // back button (Android)
 try{const App=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(App){App.addListener('backButton',()=>{if(window._viewer){window._viewer.remove();window._viewer=null;return}if(!back())App.exitApp()})}}catch(e){}
