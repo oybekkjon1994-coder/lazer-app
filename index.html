@@ -106,7 +106,7 @@ body.dark td,body.dark th,body.dark .item,body.dark .tel,body.dark .chk{border-c
 </script>
 <script>
 const DUAS={"talbiya": {"ar": "لبيك اللهم لبيك ، لبيك لا شريك لك لبيك ، إن الحمد والنعمة لك والملك ، لا شريك لك", "ref": "Hisnul Muslim, 116-bob; البخاري مع الفتح 3/ 408 ، ومسلم 2/841"}, "hajar": {"ar": "طاف النبي صلى الله عليه وسلم بالبيت على بعير كلما أتي الركن أشار إليه بشيء عنده وكبر", "ref": "Hisnul Muslim, 117-bob; البخاري مع الفتح 3/476 ،والمراد بالشيء المحجن انظر : البخاري مع الفتح 3/472"}, "rabbana": {"ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "ref": "Hisnul Muslim, 118-bob; أبو داود 2/ 179 وأحمد 3/411 والبغوي في شرح السنة 7/128 ،وحسنه الألباني في صحيح أبي داود 1/ 354 ، والآية من سورة البقرة ، 201"}, "safa_oyat": {"ar": "إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَآئِرِ اللّهِ", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safa_abda": {"ar": "أبدأ بما بدأ الله به", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safa_tahlil": {"ar": "لا إله إلا الله وحده لا شريك لهُ ، لهُ الملك ولهُ الحمد وهو على كل شيءٍ قدير ، لا إله إلا الله وحده ، أنجز وعده ، ونصر عبده ، وهزم الأحزاب وحده", "ref": "Hisnul Muslim, 119-bob; مسلم 2/888"}, "safar": {"ar": "الله أكبر، الله أكبر، الله أكبر،{سُبْحانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ}  اللهم إنا نسألُكَ في سفرنا هذا البرَّ والتقوى، ومن العمل ما ترضى، اللهم هون علينا سفرنا هذا واطو عنا بعده، اللهم أنت الصاحب في السفر، والخليفة في الأهل، اللهم إني أعوذ بك من وعْثاءِ السفر، وكآبة المنظر وسوء المنقلب في المال والأهل", "ref": "Hisnul Muslim, 97-bob; رواه مسلم2/ 978"}, "masjid_kirish": {"ar": "بسم الله ،والصلاة والسلام على رسول الله ، اللهم افتح لي أبواب رحمتك", "ref": "Hisnul Muslim, 14-bob;  رواه مسلم1/ 494. وفي سنن ابن ماجه من حديث فاطمة رضي الله عنها  اللهم اغفر لي ذنوبي وافتح لي أبواب رحمتك  وصححه الألباني لشواهده انظر صحيح ابن ماجه 1/ 128 – 129"}, "masjid_chiqish": {"ar": "بسم الله والصلاة والسلام على رسول الله ،اللهم إني أسألك من فضلك، اللهم اعصمني من الشيطان الرجيم", "ref": "Hisnul Muslim, 15-bob; انظر تخريج روايات الحديث السابق رقم 20 وزيادة (( اللهم اعصمني من الشيطان الرجيم )) لابن ماجه . انظر صحيح ابن ماجه 1/ 288"}, "manzil": {"ar": "أعوذ بكلمات الله التامات من شر ما خلق", "ref": "Hisnul Muslim, 105-bob; رواه مسلم4/2080"}, "qaytish": {"ar": "لا إله إلا الله وحده لا شريك لهُ ،لهُ الملك ، ولهُ الحمدُ وهو على كل شيءٍ قدير ، آيبون ،تائبون ، عابدون ، لربنا حامدون ،صدق الله وعده،ونصر عبده،وهزم الأحزاب وحده", "ref": "Hisnul Muslim, 106-bob; كان النبي صلى الله عليه وسلم يقوله إذا قفل من غزو أو حج ، البخاري 7/163 ومسلم 2/ 980"}};
-const VERSION='3.6 (2026-12-28)';
+const VERSION='3.7 (2026-12-28)';
 // ---------- storage ----------
 const S={get(k,d){try{const v=localStorage.getItem('sz_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){localStorage.setItem('sz_'+k,JSON.stringify(v))}};
 const $=s=>document.querySelector(s);
@@ -160,6 +160,7 @@ V.home=function(){const c=cityObj();const now=new Date();const np=nextPrayer(c);
  let tripTxt='';if(trip.start){const d=Math.ceil((new Date(trip.start+'T00:00')-now)/864e5);tripTxt=d>0?`Safarga <b>${d}</b> kun qoldi`:(trip.end&&new Date(trip.end+'T23:59')<now?'Safar tugadi. Ziyoratingiz qabul bo‘lsin!':'Safar davom etmoqda. Ziyoratingiz qabul bo‘lsin!')}
  A(`<div class="card"><div class="mut">${esc(c.n)} vaqti bilan</div><div class="big" id="clk">${tfmt(now,c)}</div><div>${gdate(now,c.tz)}</div><div class="mut">${hijri(now,c.tz)}</div>
  ${np?`<div class="info" style="margin-top:10px">Keyingi namoz: <b>${PN[np.k]} ${tfmt(np.t,c)}</b><br><span id="cd">${cdown(np.t-now)}</span> qoldi</div>`:''}</div>
+ <button class="btn" style="width:100%;margin-bottom:10px;font-size:17px;padding:14px" data-go="ellik">🧑‍✈️ Ellikboshi: hozir nima qilaman?</button>
  ${citySeg()}
  <div class="card"><h2>Safar sanasi</h2>${tripTxt?`<p>${tripTxt}</p>`:'<p class="mut">Sanalarni kiriting, ilova kunlarni sanaydi.</p>'}
  <div class="row"><div><label>Ketish</label><input type="date" id="ts" value="${esc(trip.start||'')}"></div><div><label>Qaytish</label><input type="date" id="te" value="${esc(trip.end||'')}"></div></div></div>
@@ -317,7 +318,7 @@ function bindDel(sel,fn){document.querySelectorAll(sel).forEach(b=>b.onclick=()=
 // ---------- YANA ----------
 V.yana=function(){A(`<div class="tile">
  <button data-go="reja"><span>🗓️</span>Kunlik reja</button><button data-go="royxat"><span>🎒</span>Yuk va hujjatlar</button>
- <button data-go="haj"><span>🕋</span>Haj</button><button data-go="tarjimon"><span>🌐</span>Tarjimon</button><button data-go="sozlar"><span>💬</span>Foydali so‘zlar</button><button data-go="yordam"><span>🚑</span>Favqulodda raqamlar</button>
+ <button data-go="ellik"><span>🧑‍✈️</span>Ellikboshi</button><button data-go="haj"><span>🕋</span>Haj</button><button data-go="tarjimon"><span>🌐</span>Tarjimon</button><button data-go="sozlar"><span>💬</span>Foydali so‘zlar</button><button data-go="yordam"><span>🚑</span>Favqulodda raqamlar</button>
  <button data-go="joylar"><span>🗺️</span>Muhim joylar</button><button data-go="qoidalar"><span>📋</span>Qoidalar</button>
  <button data-go="guruh"><span>👥</span>Guruh</button><button data-go="adashdim"><span>🆘</span>Adashib qoldim</button>
  <button data-go="mehmonxona"><span>🏨</span>Mehmonxona kartasi</button><button data-go="hujjatlar"><span>📄</span>Hujjat rasmlari</button>
@@ -815,6 +816,81 @@ V.hajq=function(){let i=window._hq||0;const st=HAJ[i];
  $('#hp')&&($('#hp').onclick=()=>{window._hq=i-1;V.hajq();scrollTo(0,0)});$('#he')&&($('#he').onclick=()=>{d[i]=true;S.set('hajDone',d);go('haj')});
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))};
 TITLES.haj='Haj';TITLES.hajq='Haj qadamma-qadam';
+
+
+// ================= ELLIKBOSHI (virtual yo'lboshchi) =================
+// Koordinatalar taxminiy (radius metrda)
+const ZONES=[
+ {id:'haram',n:'Masjidul Haram',lat:21.4225,lon:39.8262,r:650,t:'Masjidul Haramdasiz. O‘ng oyoq bilan kirib, kirish duosini o‘qing. Umra qilayotgan bo‘lsangiz: tavofni Qora tosh ro‘parasidagi chiziqdan boshlang. Chiqqan darvozangiz raqamini eslab qoling!',b:[['umra','🕋 Umra qadamlari'],['sanagich','🔢 Sanagich'],['darvozalar','🚪 Darvozalar']]},
+ {id:'nabaviy',n:'Masjidun Nabaviy',lat:24.4672,lon:39.6111,r:550,t:'Masjidun Nabaviydasiz. Ikki rakat tahiyyatul masjid o‘qing. Ravza uchun Nusukda vaqt bron qilinadi. Darvoza raqamini eslab qoling.',b:[['madina','🕌 Madina'],['darvozalar','🚪 Darvozalar']]},
+ {id:'zulhulayfa',n:'Zul-Hulayfa miqoti (Abyor Ali)',lat:24.4136,lon:39.5447,r:2500,t:'Miqotdasiz! Ehromda bo‘lmasangiz, ehrom kiying. Ikki rakat namoz o‘qib, umra niyatini qiling va talbiya aytishni boshlang.',b:[['ehrom','🧥 Ehrom'],['umra','🕋 Niyat va talbiya']]},
+ {id:'arafot',n:'Arafot',lat:21.3549,lon:39.9841,r:3500,t:'Arafotdasiz. 9-Zulhijjada peshindan quyosh botguncha shu yerda bo‘lish hajning eng katta rukni. Chegara belgilari ichida ekaningizni tekshiring, ko‘p duo qiling, quyosh botmasdan chiqmang.',b:[['haj','🕋 Haj qadamlari']]},
+ {id:'muzdalifa',n:'Muzdalifa',lat:21.3833,lon:39.9367,r:2500,t:'Muzdalifadasiz. Shom va xuftonni jamlab o‘qing, Aqaba uchun 7 ta no‘xatdek tosh tering.',b:[['haj','🕋 Haj qadamlari']]},
+ {id:'jamarat',n:'Jamarat',lat:21.4227,lon:39.8728,r:500,t:'Jamarat yonidasiz. Faqat guruhingizga berilgan vaqtda boring, har jamaraga 7 tadan tosh, har birida "Allohu akbar". Olomonga qarshi yurmang.',b:[['haj','🕋 Haj qadamlari'],['sanagich','🔢 Sanagich']]},
+ {id:'mino',n:'Mino',lat:21.4133,lon:39.8933,r:2500,t:'Minodasiz. Chodir raqamingiz va lager darvozasini eslab qoling (Mehmonxona kartasiga yozing).',b:[['haj','🕋 Haj qadamlari'],['mehmonxona','🏨 Karta']]},
+ {id:'quba',n:'Quba masjidi',lat:24.4393,lon:39.6172,r:400,t:'Quba masjididasiz. Uyda tahorat qilib kelib, shu yerda ikki rakat namoz o‘qish umra savobiga teng deyilgan (Ibn Moja, Nasoiy).',b:[['tarix','📜 Tarix']]},
+ {id:'uhud',n:'Uhud',lat:24.5022,lon:39.6119,r:900,t:'Uhud tog‘i va shahidlar qabristoni yonidasiz. Shahidlarga salom berib, duo qiling.',b:[['tarix','📜 Tarix']]},
+ {id:'jidda_aero',n:'Jidda aeroporti',lat:21.6796,lon:39.1565,r:7000,t:'Jidda aeroportidasiz. Pasport va vizani tayyorlang, guruh rahbaridan ajralmang. Umraga kelgan bo‘lsangiz, ehromda bo‘lishingiz kerak (niyat samolyotda miqotda qilingan).',b:[['hujjatlar','📄 Hujjatlar'],['pul','💱 Valyuta']]},
+ {id:'madina_aero',n:'Madina aeroporti',lat:24.5534,lon:39.7051,r:4000,t:'Madina aeroportidasiz. Madinada ehrom shart emas. Hujjatlarni tayyorlang.',b:[['hujjatlar','📄 Hujjatlar']]},
+ {id:'makka',n:'Makka',lat:21.4225,lon:39.8262,r:12000,t:'Makkadasiz. Masjidul Haramga borishda darvoza raqamlarini va mehmonxona kartasini unutmang.',b:[['mehmonxona','🏨 Karta'],['namoz','🕌 Namoz']]},
+ {id:'madina',n:'Madina',lat:24.4672,lon:39.6111,r:12000,t:'Madinadasiz. Masjidun Nabaviyda namozlarni jamoat bilan o‘qishga harakat qiling.',b:[['madina','🕌 Madina'],['joylar','🗺️ Ziyorat joylari']]},
+ {id:'dubay',n:'Dubay',lat:25.2048,lon:55.2708,r:35000,t:'Dubaydasiz. Bu yerda namoz vaqti BAA usulida. Metro va taksi uchun "Foydali so‘zlar" va tarjimon yordam beradi.',b:[['tarjimon','🌐 Tarjimon'],['pul','💱 AED kursi']]}
+];
+function hdist(a,b,c,d){const R=6371e3,r=Math.PI/180;const x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function findZone(g){if(!g)return null;for(const z of ZONES){const d=hdist(g.lat,g.lon,z.lat,z.lon);if(d<=z.r)return Object.assign({d},z)}return null}
+function hijriParts(d){try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',timeZone:'Asia/Riyadh'}).formatToParts(d);return {d:+f.find(x=>x.type==='day').value,m:+f.find(x=>x.type==='month').value}}catch(e){return null}}
+function dayTips(now,c){const T=[];const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:c.tz||'Asia/Riyadh'}).format(now);
+ const hp=hijriParts(now);
+ if(hp&&hp.m===12&&hp.d>=8&&hp.d<=13){const M={8:'Bugun 8-Zulhijja (Tarviya): ehrom bog‘lab Minoga borasiz.',9:'Bugun 9-Zulhijja, ARAFOT kuni! Peshindan quyosh botguncha Arafotda bo‘ling, ko‘p duo qiling.',10:'Bugun Iyd: Aqaba jamarasi → qurbonlik → soch → tavofi ifoza.',11:'Tashriq 1-kuni: peshindan keyin uchala jamaraga 7 tadan tosh.',12:'Tashriq 2-kuni: tosh otib, shoshilsangiz quyosh botmasdan Minodan chiqing.',13:'Tashriq 3-kuni: Minoda qolganlar tosh otib chiqadi.'};T.push(['🕋',M[hp.d],'haj'])}
+ if(hp&&hp.m===12&&hp.d===9)T.push(['🤲','Arafot kuni: hojilar ro‘za tutmaydi.',null]);
+ if(h>=11&&h<=16)T.push(['🌡️','Kunduzi issiq: soyabon oling, har soatda suv iching, boshni namlang. Bosh aylansa, darhol soyaga o‘ting.',null]);
+ if(now.getDay()===5)T.push(['🕌','Bugun juma: masjidga ancha erta boring, Haram tez to‘lib qoladi.','namoz']);
+ if(h>=21||h<4)T.push(['😴','Kechqurun: ertangi rejani ko‘rib chiqing, telefonni zaryadga qo‘ying, ehrom va hujjatlarni tayyorlab qo‘ying.','reja']);
+ return T}
+V.ellik=function(){const c=cityObj();const now=new Date();const g=S.get('gps',null);const fresh=g&&Date.now()-g.t<20*60000;const z=fresh?findZone(g):null;
+ const np=nextPrayer(c);const walk=+S.get('walkMin',20);
+ const today=new Date().toISOString().slice(0,10);const R=S.get('reja',[]).filter(x=>x.d===today).sort((a,b)=>(a.t||'').localeCompare(b.t||''));
+ const ud=S.get('umraDone',{});const nu=UMRA.findIndex((s,i)=>!ud[i]);const hd=S.get('hajDone',{});
+ const tips=dayTips(now,c);
+ let warn='';if(np){const left=(np.t-now)/60000;if(left<=walk+5&&left>0)warn=`<div class="warn"><b>${PN[np.k]}</b>ga ${Math.round(left)} daqiqa qoldi. Masjidga borishga ${walk} daqiqa kerak desangiz, <b>hozir yo‘lga chiqing!</b></div>`}
+ A(`<div class="card" style="background:#0f5132;color:#fff"><div style="font-size:13px;opacity:.85">🧑‍✈️ Ellikboshi</div><div style="font-size:20px;font-weight:700;margin-top:4px">${z?'Siz hozir: '+esc(z.n):(fresh?'Joyingiz: belgilangan joylardan tashqarida':'Joyingizni aniqlay')}</div>
+ <button class="btn o" style="margin-top:10px;background:#fff" id="eloc">📍 Joyimni aniqlash</button></div>
+ ${warn}
+ ${z?`<div class="card"><h2>Hozir nima qilaman?</h2><p>${z.t}</p><div class="row" style="flex-wrap:wrap">${z.b.map(b=>`<button class="btn o s" data-go="${b[0]}">${b[1]}</button>`).join('')}</div></div>`:''}
+ ${np?`<div class="card"><h2>🕌 Keyingi namoz</h2><p><b>${PN[np.k]} ${tfmt(np.t,c)}</b> (${esc(c.n)}), ${cdown(np.t-now)} qoldi.</p><div class="row"><label style="flex:2">Masjidgacha yurish (daqiqa)</label><input type="number" id="ewalk" value="${walk}" style="flex:1"></div></div>`:''}
+ ${tips.length?'<div class="card"><h2>📢 Bugungi eslatmalar</h2>'+tips.map(t=>`<div class="item"><span style="font-size:20px">${t[0]}</span> ${t[1]} ${t[2]?`<button class="btn o s" data-go="${t[2]}">Ochish</button>`:''}</div>`).join('')+'</div>':''}
+ <div class="card"><h2>🗓️ Bugungi reja</h2>${R.length?R.map(x=>`<div class="item"><b>${esc(x.t||'')}</b> ${esc(x.y||'')} ${esc(x.n||'')}</div>`).join(''):'<p class="mut">Bugunga reja yo‘q.</p>'}<button class="btn o s" data-go="reja">Rejani ochish</button></div>
+ <div class="card"><h2>✅ Keyingi qadam</h2>${nu>=0?`<p>Umra: <b>${nu+1}. ${UMRA[nu][0]}</b></p><button class="btn s" id="eun">Shu qadamni ochish</button>`:'<p>Umra qadamlari belgilangan ✓</p>'}${Object.keys(hd).length?`<p style="margin-top:8px">Haj: ${Object.values(hd).filter(Boolean).length} / ${HAJ.length} qadam</p>`:''}</div>
+ <div class="card"><h2>❓ Savol-javob</h2><input id="eq" placeholder="Savolingizdan bir so‘z yozing: tahorat, sanoq, ayol, adashdim..."><div id="eqa" style="margin-top:8px"></div></div>
+ <div class="row"><button class="btn" data-go="adashdim" style="background:#b42318">🆘 Adashib qoldim</button><button class="btn o" data-go="guruh">👥 Guruh</button></div>
+ <p class="ref">Joylar chegarasi taxminiy (GPS bo‘yicha). Fiqhiy savollarda guruh olimingizga murojaat qiling.</p>`);
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ $('#eloc').onclick=()=>getGPS(()=>V.ellik());
+ $('#ewalk')&&($('#ewalk').onchange=e=>{S.set('walkMin',+e.target.value||20)});
+ $('#eun')&&($('#eun').onclick=()=>{window._uq=nu;go('umraq')});
+ const rq=()=>{const q=$('#eq').value.toLowerCase().trim();if(q.length<3){$('#eqa').innerHTML='';return}const f=FAQ.filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q));$('#eqa').innerHTML=f.length?f.map(x=>`<div class="item"><b>${x[0]}</b><div>${x[1]}</div></div>`).join(''):'<p class="mut">Topilmadi. Boshqa so‘z bilan urinib ko‘ring yoki guruh rahbaridan so‘rang.</p>'};
+ $('#eq').oninput=rq;
+ if(!fresh)getGPS(()=>{if(cur==='ellik')V.ellik()})};
+TITLES.ellik='Ellikboshi';
+function zoneWatch(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const g={lat:p.coords.latitude,lon:p.coords.longitude,t:Date.now()};S.set('gps',g);const z=findZone(g);const last=S.get('lastZone','');const id=z?z.id:'';if(id&&id!==last){toast('🧑‍✈️ '+z.n+': '+z.t.slice(0,80)+'…');notify('Ellikboshi: '+z.n,z.t);if(cur==='ellik')V.ellik()}S.set('lastZone',id)},()=>{},{enableHighAccuracy:false,timeout:15000,maximumAge:60000})}
+setTimeout(zoneWatch,4000);setInterval(zoneWatch,120000);
+const FAQ=[
+ ['Tavof paytida tahoratim ketsa nima qilaman?','Tavofni to‘xtatib, tahorat olasiz va qolgan aylanalarni davom ettirasiz (Hanafiy mazhabida tavofda tahorat vojib).','tahorat tavof'],
+ ['Aylanalar sonida adashsam?','Ishonchli bo‘lgan kam sonni olasiz. Masalan 4 yoki 5 deb ikkilansangiz, 4 deb hisoblang. Sanagichdan foydalaning.','sanoq adash aylana son'],
+ ['Tavof orasida namoz boshlansa?','Tavofni to‘xtatib, jamoat bilan namoz o‘qiysiz, keyin to‘xtagan joyingizdan davom ettirasiz.','namoz tavof'],
+ ['Ehromda bilmasdan atir surtib qo‘ysam?','Darhol yuvib tashlang va guruh olimiga ayting: kafforat kerakmi, u aytadi.','atir ehrom xato'],
+ ['Ehromdaligimda sochim to‘kilsa?','Bilmasdan, beixtiyor to‘kilgan bir-ikki tola uchun gunoh yo‘q. Ataylab olmang.','soch ehrom'],
+ ['Ayol hayz ko‘rib qolsa umra qanday bo‘ladi?','Ehromda qoladi, pok bo‘lgach tavof qiladi. Tavofdan boshqa ishlarni qila oladi. Guruh rahbariga ayting.','ayol hayz'],
+ ['Adashib qolsam nima qilaman?','"Adashib qoldim" tugmasini bosing: joylashuvingizni Telegramga yuborasiz. Mehmonxona kartasini xodimlarga ko‘rsating. Masjid ichida bo‘lsangiz, kelishilgan darvozaga boring.','adash yo‘qol'],
+ ['Telefonim zaryadi tugasa?','Mehmonxona kartasini qog‘ozga ham yozib cho‘ntakda olib yuring. Powerbank oling.','zaryad telefon'],
+ ['Issiq urishi belgilari?','Bosh og‘rig‘i, ko‘ngil aynishi, bosh aylanishi, terlash to‘xtashi. Soyaga o‘ting, suv iching, sovuq suv bilan namlang. Og‘ir bo‘lsa 997 (tez yordam) ga qo‘ng‘iroq qiling.','issiq kasal tez yordam'],
+ ['Safar namozi: qisqartirib o‘qiymanmi?','Hanafiy mazhabida 15 kundan kam turadigan joyda musofir hisoblanib, to‘rt rakatlilarni ikki rakat o‘qiysiz. Imom ortida to‘liq o‘qiysiz. Aniq holatingizni olimingizdan so‘rang.','namoz musofir qisqa safar'],
+ ['Zamzamni qanday ichaman?','Qiblaga qarab, bismilloh bilan, bir necha ho‘plab to‘yib iching va duo qiling.','zamzam'],
+ ['Ravzaga qanday kiraman?','Nusuk ilovasida Ravza uchun vaqt bron qilinadi. Belgilangan vaqtda ko‘rsatilgan darvozadan kirasiz.','ravza nusuk madina'],
+ ['Umra ruxsati (permit) kerakmi?','Ha, Nusuk ilovasida umra uchun vaqt bron qilinadi. Skrinshotini saqlang.','nusuk ruxsat permit umra'],
+ ['Qora toshni o‘pish shartmi?','Yo‘q. Olomon bo‘lsa uzoqdan o‘ng qo‘l bilan ishora qilib "Allohu akbar" deyish kifoya. Turtishmang.','qora tosh hajar'],
+ ['Soch qancha olinadi?','Erkaklar oldiradi (afzal) yoki qisqartiradi (Hanafiyda kamida boshning to‘rtdan biridan, barmoq bo‘g‘imicha). Ayollar uchidan barmoq bo‘g‘imicha.','soch qisqartir oldir']
+];
 
 // back button (Android)
 try{const App=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(App){App.addListener('backButton',()=>{if(window._viewer){window._viewer.remove();window._viewer=null;return}if(!back())App.exitApp()})}}catch(e){}
